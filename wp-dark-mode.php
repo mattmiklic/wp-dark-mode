@@ -1,13 +1,14 @@
 <?php
 /**
- * Plugin Name: WPDS Dark Mode Lab
+ * Plugin Name: WP Dark Mode
+ * Plugin URI: https://github.com/mattmiklic/wp-dark-mode
  * Description: Match the WordPress admin and editor interface to your system's color scheme.
- * Version: 0.2.1
+ * Version: 0.3.0
  * Update URI: false
  * Requires at least: 7.2
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
- * Text Domain: wpds-dark-mode-lab
+ * Text Domain: wp-dark-mode
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -16,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  * The palette affects the whole document, including nested theme providers.
  * Only apply it by default to known WordPress screens with built-in content.
  */
-function wpds_dark_mode_lab_is_core_screen( WP_Screen $screen ) {
+function wp_dark_mode_is_core_screen( WP_Screen $screen ) {
 	if ( isset( $GLOBALS['plugin_page'] ) ) {
 		return false;
 	}
@@ -63,15 +64,15 @@ add_action(
 		 * @param WP_Screen $screen      Current admin screen.
 		 * @param string    $hook_suffix Current admin page hook.
 		 */
-		if ( ! apply_filters( 'wpds_dark_mode_lab_enabled', wpds_dark_mode_lab_is_core_screen( $screen ), $screen, $hook_suffix ) ) {
+		if ( ! apply_filters( 'wp_dark_mode_enabled', wp_dark_mode_is_core_screen( $screen ), $screen, $hook_suffix ) ) {
 			return;
 		}
 
 		foreach ( array( 'palette', 'admin', 'editor', 'media' ) as $sheet ) {
-			$dependency = 'palette' === $sheet ? 'wp-theme' : 'wpds-dark-lab-palette';
+			$dependency = 'palette' === $sheet ? 'wp-theme' : 'wp-dark-mode-palette';
 			$file       = $sheet . '.css';
 			wp_enqueue_style(
-				'wpds-dark-lab-' . $sheet,
+				'wp-dark-mode-' . $sheet,
 				plugins_url( $file, __FILE__ ),
 				array( $dependency ),
 				filemtime( __DIR__ . '/' . $file )

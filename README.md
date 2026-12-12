@@ -1,4 +1,4 @@
-# WPDS Dark Mode Lab
+# WP Dark Mode
 
 An experimental admin plugin for WordPress 7.2. Activate it and change the system appearance with Posts open. The interface follows the browser's `prefers-color-scheme` preference immediately. Light mode uses the existing WordPress styles. The plugin has no settings and stores no preferences.
 
@@ -6,23 +6,25 @@ An experimental admin plugin for WordPress 7.2. Activate it and change the syste
 
 Requires WordPress 7.2 or later and PHP 7.4 or later. The stylesheets are checked in and ready to use.
 
-From the repository root, create an installable ZIP with the plugin's original folder name.
+WP Dark Mode is distributed through [GitHub](https://github.com/mattmiklic/wp-dark-mode). From the repository root, create an installable ZIP.
 
 ```sh
-git archive --format=zip --prefix=wpds-dark-mode-lab/ --output=wpds-dark-mode-lab.zip HEAD
+git archive --format=zip --prefix=wp-dark-mode/ --output=wp-dark-mode.zip HEAD
 ```
 
-In WordPress, go to **Plugins → Add Plugin → Upload Plugin** and upload `wpds-dark-mode-lab.zip`. Activate **WPDS Dark Mode Lab**. Keep the `wpds-dark-mode-lab` folder name for updates. GitHub's default source ZIP uses a different name and can install a second copy.
+In WordPress, go to **Plugins → Add Plugin → Upload Plugin**, upload `wp-dark-mode.zip`, and activate **WP Dark Mode**. Use the same command for updates so WordPress finds the existing `wp-dark-mode/` folder.
+
+If you installed an earlier version under a different folder name, deactivate it before activating this version. Once the new version is active, remove the old copy.
 
 ## Screen support
 
 Dark mode loads on recognized WordPress admin screens, including the post and site editors. Plugin admin pages, custom post types, custom taxonomies, and unknown screens keep their own appearance. The plugin skips all four stylesheets on those screens, so it leaves their colors, theme providers, and form controls alone.
 
-A plugin can opt in a specific page with the `wpds_dark_mode_lab_enabled` filter. Replace the example ID with the page's actual screen ID.
+A plugin can opt in a specific page with the `wp_dark_mode_enabled` filter. Replace the example ID with the page's actual screen ID.
 
 ```php
 add_filter(
-	'wpds_dark_mode_lab_enabled',
+	'wp_dark_mode_enabled',
 	static function ( $enabled, $screen ) {
 		return $enabled || 'toplevel_page_example' === $screen->id;
 	},
@@ -62,7 +64,7 @@ The checked-in palette was generated with WordPress 7.2 and Gutenberg 24.6.0.
 - With Posts open, switch the system between light and dark. Check the table, Quick Edit, pagination, and keyboard focus.
 - Open a post and switch again. Check the header, settings sidebar, inserter, list view, command palette, and media picker. The canvas should retain the site's styling.
 - Check the Site Editor preview, Dashboard, Settings, Plugins, and Media Library, including a narrow viewport.
-- Visit Jetpack Settings and another plugin's admin page under both appearances. Check that no `wpds-dark-lab-` styles load. Verify that opting in one plugin screen leaves the others alone.
+- Visit Jetpack Settings and another plugin's admin page under both appearances. Check that no `wp-dark-mode-` styles load. Verify that opting in one plugin screen leaves the others alone.
 - Confirm that no plugin stylesheet loads on the public site and that there is no appearance control in the toolbar.
 
 ## License
