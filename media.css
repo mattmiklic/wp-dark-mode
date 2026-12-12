@@ -1,0 +1,145 @@
+/* Core's media views are shared by the library and the editor's media dialog. */
+@media (prefers-color-scheme: dark) {
+	html:root {
+		.media-modal-content,
+		.media-modal .media-frame-content,
+		.media-frame .media-toolbar,
+		.media-router .media-menu-item.active,
+		.media-frame .embed-url,
+		.media-upload-form .media-item,
+		.imgedit-popup-menu,
+		.find-box,
+		.find-box-head,
+		.find-box-inside,
+		.find-box-buttons {
+			background-color: var(--wpds-color-background-surface-neutral-strong);
+			border-color: var(--wpds-color-stroke-surface-neutral);
+			color: var(--wpds-color-foreground-content-neutral);
+		}
+
+		.media-frame .media-sidebar,
+		.media-frame .media-menu,
+		.edit-attachment-frame .attachment-info,
+		.image-details .column-settings,
+		.media-frame .attachment-preview,
+		.media-frame .more-loaded .attachment:not(.found-media) {
+			background-color: var(--wpds-color-background-surface-neutral);
+			border-color: var(--wpds-color-stroke-surface-neutral);
+		}
+
+		.media-frame .attachment-info,
+		.attachment-info :is(.details, .settings),
+		.media-menu .separator,
+		.media-selection .button-link,
+		.image-details .column-settings h2 {
+			border-color: var(--wpds-color-stroke-surface-neutral);
+		}
+
+		:is(.media-frame, .edit-attachment-frame) :is(h1, h2, .attachment, .attachment-info .filename, .upload-count),
+		.media-menu .media-menu-item.active,
+		.uploader-inline .has-upload-message .upload-instructions {
+			color: var(--wpds-color-foreground-content-neutral);
+		}
+
+		:is(.media-frame, .edit-attachment-frame) :is(.attachment-info, .instructions, .upload-details, .no-media, .checkbox-label-inline),
+		:is(.media-frame, .edit-attachment-frame) :is(.setting, .setting-group, .compat-item label) :is(span, .name, .value),
+		.media-frame ::placeholder,
+		.upload-php .view-switch a::before,
+		.uploader-inline .close::before {
+			color: var(--wpds-color-foreground-content-neutral-weak);
+		}
+
+		/* Attachment navigation and media picker tabs. */
+		.media-modal .media-modal-close,
+		.edit-attachment-frame .edit-media-header :is(.left, .right) {
+			color: var(--wpds-color-foreground-interactive-neutral);
+			border-color: var(--wpds-color-stroke-surface-neutral);
+
+			&:is(:hover, :focus) {
+				background-color: var(--wpds-color-background-interactive-neutral-weak-active);
+				color: var(--wpds-color-foreground-interactive-neutral-active);
+				outline-color: var(--wpds-color-stroke-focus);
+			}
+
+			&:is(:hover, :focus) .media-modal-icon::before {
+				color: inherit;
+			}
+
+			&[aria-disabled="true"] {
+				color: var(--wpds-color-foreground-interactive-neutral-disabled);
+			}
+		}
+
+		.media-frame .media-menu-item:not(.active),
+		.upload-php .view-switch a:is(.current, :hover, :focus)::before {
+			color: var(--wpds-color-foreground-interactive-brand);
+		}
+
+		.media-frame .media-menu-item:not(.active):is(:hover, :focus) {
+			color: var(--wpds-color-foreground-interactive-brand-active);
+			background-color: var(--wpds-color-background-interactive-brand-weak-active);
+		}
+
+		/* Keep captions legible on light and dark thumbnails. */
+		.media-frame .attachment .filename,
+		.media-frame .attachment:not(:has(.filename))::after {
+			background-color: color-mix(in srgb, var(--wpds-color-background-surface-neutral) 90%, transparent);
+			color: var(--wpds-color-foreground-content-neutral);
+		}
+
+		.attachments-browser .attachments .attachment.selected:not(:focus) {
+			box-shadow: inset 0 0 0 5px var(--wpds-color-background-surface-neutral-strong),
+				inset 0 0 0 7px var(--wpds-color-stroke-interactive-neutral);
+		}
+
+		.attachments-browser .attachments .attachment.details:not(:focus) {
+			box-shadow: inset 0 0 0 3px var(--wpds-color-background-surface-neutral-strong),
+				inset 0 0 0 7px var(--wpds-color-stroke-interactive-brand);
+		}
+
+		/* Core's selection sprite uses a white checkmark. */
+		.wp-core-ui .media-frame .attachment.details .check,
+		.wp-core-ui .media-frame.mode-grid .attachment.selected .check,
+		.wp-core-ui .media-frame .attachment.selected .check:focus {
+			background-color: var(--wpds-color-background-surface-brand);
+			box-shadow: 0 0 0 2px var(--wpds-color-stroke-interactive-brand);
+		}
+
+		.media-selection::after {
+			background-image: linear-gradient(to left, var(--wpds-color-background-surface-neutral-strong), transparent);
+		}
+
+		&:dir(rtl) .media-selection::after {
+			background-image: linear-gradient(to right, var(--wpds-color-background-surface-neutral-strong), transparent);
+		}
+
+		.media-frame.mode-grid .uploader-inline,
+		.drag-drop #drag-drop-area {
+			border-color: var(--wpds-color-stroke-surface-neutral-strong);
+		}
+
+		.drag-drop.drag-over #drag-drop-area {
+			border-color: var(--wpds-color-stroke-interactive-brand);
+		}
+
+		:is(.media-frame, .edit-attachment-frame) .copy-to-clipboard-container .success {
+			color: var(--wpds-color-foreground-content-success-weak);
+		}
+
+		.upload-php .mode-grid .media-sidebar,
+		.media-frame .upload-errors .upload-error {
+			background-color: var(--wpds-color-background-surface-error-weak);
+			border-color: var(--wpds-color-stroke-surface-error-strong);
+			color: var(--wpds-color-foreground-content-error);
+		}
+
+		.media-modal :is(.delete-attachment, .trash-attachment, .untrash-attachment),
+		.media-selection .selection-info .clear-selection {
+			color: var(--wpds-color-foreground-interactive-error);
+
+			&:is(:hover, :focus) {
+				color: var(--wpds-color-foreground-interactive-error-active);
+			}
+		}
+	}
+}

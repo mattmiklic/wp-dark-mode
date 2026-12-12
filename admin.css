@@ -1,0 +1,248 @@
+@media (prefers-color-scheme: dark) {
+	html:root {
+		color-scheme: dark;
+		background: var(--wpds-color-background-surface-neutral-weak);
+
+		/* Admin surfaces */
+		body.wp-admin {
+			background-color: var(--wpds-color-background-surface-neutral-weak);
+			color: var(--wpds-color-foreground-content-neutral);
+		}
+
+		/* Match the cutout on the active menu item to the page behind it. */
+		ul#adminmenu a.wp-has-current-submenu::after,
+		ul#adminmenu > li.current > a.current::after {
+			border-inline-end-color: var(--wpds-color-background-surface-neutral-weak);
+		}
+
+		:where(.wrap, #screen-meta, .media-modal) :is(h1, h2, h3, h4, h5, h6),
+		.form-table :is(th, td, label), .form-wrap label, .importer-title,
+		.subsubsub a.current,
+		.subsubsub a.current .count {
+			color: var(--wpds-color-foreground-content-neutral);
+		}
+
+		.description, .form-wrap p, .subsubsub, .subsubsub .count,
+		.tablenav .displaying-num, #wpfooter, .howto, .importer-action, .theme-overlay .theme-version {
+			color: var(--wpds-color-foreground-content-neutral-weak);
+		}
+
+		:where(.wrap, #wpfooter, #screen-meta, .media-modal) :is(a, .button-link):where(:not(.button, .components-button)) {
+			color: var(--wpds-color-foreground-interactive-brand);
+			&:is(:hover, :focus) {
+				color: var(--wpds-color-foreground-interactive-brand-active);
+			}
+		}
+
+		.postbox, .stuffbox, .notice, .card, #screen-meta, #screen-meta-links .show-settings, .filter-bar, .plugin-card {
+			background-color: var(--wpds-color-background-surface-neutral);
+			color: var(--wpds-color-foreground-content-neutral);
+			border-color: var(--wpds-color-stroke-surface-neutral);
+		}
+
+		.notice {
+			border-inline-start-color: var(--wpds-color-stroke-surface-info-strong);
+			&.notice-error { border-inline-start-color: var(--wpds-color-stroke-surface-error-strong); }
+			&.notice-success { border-inline-start-color: var(--wpds-color-stroke-surface-success-strong); }
+			&.notice-warning { border-inline-start-color: var(--wpds-color-stroke-surface-warning-strong); }
+		}
+
+		hr, .postbox-header, .nav-tab-wrapper, #contextual-help-wrap, .contextual-help-sidebar {
+			border-color: var(--wpds-color-stroke-surface-neutral);
+		}
+
+		.contextual-help-tabs .active, .contextual-help-tabs .active a {
+			background-color: var(--wpds-color-background-interactive-brand-weak-active);
+			border-color: var(--wpds-color-stroke-interactive-brand);
+			color: var(--wpds-color-foreground-interactive-brand-active);
+		}
+
+		/* Fields and actions */
+		:is(.wrap, #screen-meta, .media-modal, .media-frame) :is(
+			input:not([type="submit"], [type="button"], [type="reset"], [type="range"], [type="color"], [type="file"], .components-text-control__input),
+			textarea, select
+		):where(:not(.components-input-control__input)) {
+			background-color: var(--wpds-color-background-interactive-neutral);
+			border-color: var(--wpds-color-stroke-interactive-neutral);
+			color: var(--wpds-color-foreground-interactive-neutral);
+
+			&:focus {
+				border-color: var(--wpds-color-stroke-focus);
+				box-shadow: 0 0 0 1px var(--wpds-color-stroke-focus);
+			}
+
+			&::placeholder, &:disabled {
+				color: var(--wpds-color-foreground-interactive-neutral-weak);
+			}
+		}
+
+		.wp-core-ui :is(.wrap, .media-modal) select {
+			/* Core embeds the dark arrow's fill in an SVG background. */
+			background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath fill='%23f0f0f0' d='M5 6l5 5 5-5 2 1-7 7-7-7 2-1z'/%3E%3C/svg%3E");
+		}
+
+		.wp-core-ui :is(.button, .page-title-action):not(.button-primary, .button-link) {
+			background-color: var(--wpds-color-background-interactive-brand-weak);
+			color: var(--wpds-color-foreground-interactive-brand);
+			border-color: var(--wpds-color-stroke-interactive-brand);
+
+			&:is(:hover, :focus) {
+				background-color: var(--wpds-color-background-interactive-brand-weak-active);
+				color: var(--wpds-color-foreground-interactive-brand-active);
+				border-color: var(--wpds-color-stroke-interactive-brand-active);
+			}
+		}
+
+		.wp-core-ui .button-primary {
+			background-color: var(--wpds-color-background-interactive-brand-strong);
+			color: var(--wpds-color-foreground-interactive-brand-strong);
+			border-color: transparent;
+			&:is(:hover, :active, :focus) {
+				background-color: var(--wpds-color-background-interactive-brand-strong-active);
+				color: var(--wpds-color-foreground-interactive-brand-strong-active);
+			}
+		}
+
+		/* Core's disabled button colors are marked important in buttons.css. */
+		.wp-core-ui .button:is(.disabled, :disabled, [aria-disabled="true"]) {
+			background-color: transparent !important;
+			color: var(--wpds-color-foreground-interactive-neutral-weak) !important;
+			border-color: var(--wpds-color-stroke-interactive-neutral-disabled) !important;
+		}
+
+		/* List tables */
+		.wp-list-table, .widefat, .wp-list-table .inline-edit-row, .plugins tr {
+			background-color: var(--wpds-color-background-surface-neutral);
+			border-color: var(--wpds-color-stroke-surface-neutral);
+		}
+
+		.striped > tbody > :nth-child(odd), .alternate {
+			background-color: var(--wpds-color-background-surface-neutral-strong);
+		}
+
+		.widefat :is(th, td, p, td strong, td .post-state, .column-primary, .inline-edit-row fieldset label) {
+			color: var(--wpds-color-foreground-content-neutral);
+			border-color: var(--wpds-color-stroke-surface-neutral);
+		}
+
+		.widefat :is(td, td p, .row-actions, .inline-edit-row .title, .inline-edit-row .checkbox-title, .sorting-indicators) {
+			color: var(--wpds-color-foreground-content-neutral-weak);
+		}
+
+		.widefat :is(.trash a, .delete a, .submitdelete, .button-link-delete, .row-actions .delete a) {
+			color: var(--wpds-color-foreground-interactive-error);
+			&:hover {
+				color: var(--wpds-color-foreground-interactive-error-active);
+			}
+		}
+
+		.plugins .active :is(td, th), .plugin-update-tr.active td {
+			background-color: color-mix(in srgb, var(--wpds-color-background-surface-neutral) 92%, var(--wpds-color-background-interactive-brand-strong));
+		}
+
+		.plugins tr.active .check-column, .plugins tr.active.plugin-update-tr td {
+			border-inline-start-color: var(--wpds-color-stroke-interactive-brand);
+		}
+
+		.plugins .plugin-update-tr .notice {
+			border-inline-start-color: var(--wpds-color-stroke-surface-warning-strong);
+		}
+
+		.widefat .toggle-row::before, .widefat .column-comments .vers,
+		.widefat .sorting-indicator, .widefat .comment-grey-bubble::before {
+			color: var(--wpds-color-foreground-interactive-neutral-weak);
+		}
+
+		.plugins :is(.active, .inactive) :is(td, th) {
+			box-shadow: inset 0 -1px var(--wpds-color-stroke-surface-neutral);
+		}
+
+		.inline-edit-row :is(.cat-checklist, .catshow, .catcol, .cat-hover, .category-checklist, .bulk-titles),
+		#bulk-titles, .wp-list-table .no-items {
+			background-color: var(--wpds-color-background-surface-neutral);
+			border-color: var(--wpds-color-stroke-surface-neutral);
+		}
+
+		/* Dashboard and settings */
+		#dashboard-widgets :is(h3, h4),
+		#dashboard_quick_press .no-drafts p,
+		#dashboard_right_now .sub p {
+			color: var(--wpds-color-foreground-content-neutral);
+		}
+
+		#dashboard-widgets :is(.activity-block, .community-events-footer, .sub, .no-drafts, .drafts),
+		#dashboard_activity .subsubsub {
+			border-color: var(--wpds-color-stroke-surface-neutral);
+		}
+
+		#dashboard_right_now .sub, #activity-widget #the-comment-list .comment-item,
+		:is(#future-posts, #published-posts) li:nth-child(odd),
+		#color-picker .color-option:is(.selected, :hover) {
+			background-color: var(--wpds-color-background-surface-neutral-strong);
+		}
+
+		#dashboard_activity .subsubsub a .count,
+		#dashboard-widgets :is(.activity-block li, .community-events-footer, .drafts li time),
+		#latest-comments #the-comment-list .comment-meta,
+		#dashboard_right_now .sub {
+			color: var(--wpds-color-foreground-content-neutral-weak);
+		}
+
+		.postbox :is(.handle-order-higher, .handle-order-lower, .handlediv, .toggle-indicator) {
+			color: var(--wpds-color-foreground-interactive-neutral-weak);
+		}
+
+		:is(.health-check-header, .privacy-settings-header, .health-check-accordion,
+			.privacy-settings-accordion, .health-check-accordion-heading, .privacy-settings-accordion-heading,
+			.health-check-accordion-panel, .privacy-settings-accordion-panel,
+			.health-check-accordion-trigger, .privacy-settings-accordion-trigger) {
+			background-color: var(--wpds-color-background-surface-neutral);
+			border-color: var(--wpds-color-stroke-surface-neutral);
+			color: var(--wpds-color-foreground-content-neutral);
+		}
+
+		:is(.health-check-body, .privacy-settings-body, .health-check-header, .privacy-settings-header)
+			:is(h1, h2, h3, .badge, .site-health-progress-label, a.active) {
+			color: var(--wpds-color-foreground-content-neutral);
+		}
+
+		:is(.health-check-accordion-trigger, .privacy-settings-accordion-trigger) {
+			.icon { border-color: var(--wpds-color-foreground-interactive-neutral-weak); }
+			&:is(:hover, :focus) { background-color: var(--wpds-color-background-interactive-neutral-weak-active); }
+		}
+
+		/* Plugin directory and theme browser */
+		.wp-filter, .popular-tags, .plugin-card .plugin-card-bottom, .theme-browser .theme,
+		.theme-browser .theme .theme-name, .theme-browser .theme .theme-actions,
+		.theme-overlay :is(.theme-wrap, .theme-header, .theme-actions, .parent-theme) {
+			background-color: var(--wpds-color-background-surface-neutral);
+			border-color: var(--wpds-color-stroke-surface-neutral);
+			color: var(--wpds-color-foreground-content-neutral);
+		}
+
+		.wp-filter .filter-links a:not(.current) {
+			border-bottom-color: transparent;
+		}
+
+		.wp-filter .filter-links .current,
+		.theme-overlay :is(.theme-name, .theme-description, .theme-author),
+		.theme-browser .theme .update-message p {
+			color: var(--wpds-color-foreground-content-neutral);
+		}
+
+		.theme-browser .theme .theme-actions .button:not(.button-primary),
+		.theme-browser .theme.active .theme-actions .button:not(.button-primary) {
+			background-color: var(--wpds-color-background-surface-neutral);
+			border-color: var(--wpds-color-stroke-interactive-brand);
+		}
+
+		.theme-overlay .theme-backdrop {
+			background-color: var(--wpds-color-background-surface-neutral-weak);
+		}
+
+		.theme-overlay .theme-screenshots .screenshot.blank,
+		.theme-browser .theme.active .theme-actions .button-primary {
+			border-color: var(--wpds-color-stroke-surface-neutral);
+		}
+	}
+}

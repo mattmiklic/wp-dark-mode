@@ -1,0 +1,175 @@
+/* Compatibility styling for editor UI still using literal colors. */
+@media (prefers-color-scheme: dark) {
+	html:root {
+		/* Don't pass the admin's forced color scheme into content previews. */
+		iframe[name="editor-canvas"] {
+			color-scheme: normal;
+		}
+
+		/* Shell */
+		:is(.interface-interface-skeleton__header, .interface-interface-skeleton__footer,
+			.interface-interface-skeleton__sidebar, .interface-interface-skeleton__secondary-sidebar,
+			.interface-interface-skeleton__actions, .interface-complementary-area,
+			.interface-complementary-area-header, .editor-header, .editor-sidebar,
+			.editor-post-publish-panel, .editor-post-publish-panel__header,
+			.editor-text-editor, .editor-visual-editor, .block-editor-tabbed-sidebar,
+			.block-editor-block-card, .components-panel, .components-panel__header) {
+			background-color: var(--wpds-color-background-surface-neutral);
+			color: var(--wpds-color-foreground-content-neutral);
+			border-color: var(--wpds-color-stroke-surface-neutral);
+		}
+
+		.editor-document-bar {
+			background-color: var(--wpds-color-background-surface-neutral-strong);
+			color: var(--wpds-color-foreground-content-neutral);
+		}
+
+		.editor-document-bar__title,
+		.editor-text-editor__toolbar h2,
+		.interface-complementary-area :is(h2, h3),
+		.editor-post-publish-panel__prepublish strong,
+		.block-editor-block-inspector :is(h2, h3),
+		.block-editor-block-inspector__no-blocks {
+			color: var(--wpds-color-foreground-content-neutral);
+		}
+
+		.editor-document-bar__post-type-label,
+		.block-editor-inserter__panel-title,
+		.block-editor-inserter__panel-title button {
+			color: var(--wpds-color-foreground-content-neutral-weak);
+		}
+
+		/* Controls */
+		.components-button:not(:where(.is-primary, .is-secondary, .is-tertiary, .is-link, .is-destructive, .is-pressed, :disabled, [aria-disabled="true"])) {
+			color: var(--wpds-color-foreground-interactive-neutral);
+		}
+
+		.components-button:is(.is-secondary, .is-tertiary, .is-link) {
+			color: var(--wpds-color-foreground-interactive-brand);
+		}
+
+		.components-button.is-primary {
+			background-color: var(--wpds-color-background-interactive-brand-strong);
+			color: var(--wpds-color-foreground-interactive-brand-strong);
+			&:is(:hover, :focus) {
+				background-color: var(--wpds-color-background-interactive-brand-strong-active);
+				color: var(--wpds-color-foreground-interactive-brand-strong-active);
+			}
+		}
+
+		.components-button.is-destructive:not(.is-primary) {
+			color: var(--wpds-color-foreground-interactive-error);
+		}
+
+		.components-button.is-pressed:not(.is-primary) {
+			background-color: var(--wpds-color-background-interactive-neutral-strong);
+			color: var(--wpds-color-foreground-interactive-neutral-strong);
+		}
+
+		.components-button:is(:disabled, [aria-disabled="true"]) {
+			color: var(--wpds-color-foreground-interactive-neutral-weak);
+			&.is-primary {
+				background-color: var(--wpds-color-background-interactive-neutral-strong-disabled);
+			}
+		}
+
+		.components-panel__body-toggle.components-button .components-panel__arrow {
+			color: var(--wpds-color-foreground-interactive-neutral-weak);
+		}
+
+		.components-panel__body > .components-panel__body-title:hover,
+		.components-button:not(.is-primary, .is-pressed, [aria-disabled="true"]):enabled:hover {
+			background-color: var(--wpds-color-background-interactive-neutral-weak-active);
+		}
+
+		.components-popover .block-editor-block-parent-selector .block-editor-block-parent-selector__button,
+		.block-editor-block-contextual-toolbar .block-editor-block-parent-selector:has(.block-editor-block-parent-selector__inserter) {
+			background-color: var(--wpds-color-background-surface-neutral-strong);
+			border-color: var(--wpds-color-stroke-surface-neutral-strong);
+			color: var(--wpds-color-foreground-interactive-neutral);
+		}
+
+		.block-library-utils__media-control .block-library-utils__media-control__replace-flow button.components-button {
+			color: var(--wpds-color-foreground-interactive-neutral);
+			border-color: var(--wpds-color-stroke-interactive-neutral);
+		}
+
+		/* Panels and overlays */
+		.components-panel .components-panel__body,
+		.components-panel__header,
+		.editor-post-publish-panel__prepublish .components-panel__body,
+		.components-menu-group + .components-menu-group,
+		.block-editor-tabbed-sidebar__tablist-and-close-button {
+			border-color: var(--wpds-color-stroke-surface-neutral);
+		}
+
+		:is(.components-popover__content, .components-modal__frame, .components-modal__header,
+			.components-modal__header-heading-container, .components-guide__footer,
+			.block-editor-block-contextual-toolbar, .block-editor-block-toolbar,
+			.block-editor-url-input__button-modal, .fields-controls__featured-image-placeholder) {
+			color: var(--wpds-color-foreground-content-neutral);
+			background-color: var(--wpds-color-background-surface-neutral-strong);
+			border-color: var(--wpds-color-stroke-surface-neutral);
+		}
+
+		.components-modal__frame :is(h1, h2, h3, h4, p),
+		.components-popover__content :is(h2, h3, h4) {
+			color: var(--wpds-color-foreground-content-neutral);
+		}
+
+		.components-modal__frame :is(a, .button-link),
+		.components-popover__content a {
+			color: var(--wpds-color-foreground-interactive-brand);
+		}
+
+		/* The command palette also appears outside the editor. */
+		.commands-command-menu__container {
+			[cmdk-input], [cmdk-item], [cmdk-empty] {
+				background-color: transparent;
+				color: var(--wpds-color-foreground-interactive-neutral);
+			}
+
+			[cmdk-root] > [cmdk-list]:has([cmdk-group-items], [cmdk-empty]) {
+				border-color: var(--wpds-color-stroke-surface-neutral);
+			}
+
+			[cmdk-root] [cmdk-list] [cmdk-group-heading],
+			[cmdk-input]::placeholder, .commands-command-menu__item-category {
+				color: var(--wpds-color-foreground-content-neutral-weak);
+			}
+
+			[cmdk-item]:is([aria-selected="true"], :active) > div {
+				background-color: var(--wpds-color-background-interactive-brand-strong);
+				color: var(--wpds-color-foreground-interactive-brand-strong);
+				.commands-command-menu__item-category { color: inherit; }
+			}
+
+			[cmdk-item] svg, [cmdk-item][aria-selected="true"] > div svg {
+				fill: currentColor;
+			}
+		}
+
+		/* Inserter and list view */
+		.block-editor-inserter__search,
+		.block-editor-inserter__category-panel,
+		.block-editor-list-view-leaf,
+		.document-outline__button {
+			background-color: var(--wpds-color-background-surface-neutral);
+			color: var(--wpds-color-foreground-content-neutral);
+		}
+
+		.block-editor-block-types-list__item-icon, .block-editor-tabbed-sidebar__close-button {
+			color: var(--wpds-color-foreground-interactive-neutral);
+			background-color: transparent;
+		}
+
+		.block-editor-list-view-leaf.is-selected:not(.is-synced) :is(.block-editor-list-view-block-contents, .components-button.has-icon) {
+			color: var(--wpds-color-foreground-interactive-brand-strong);
+		}
+
+		.block-editor-block-types-list__item:hover,
+		.document-outline__button:hover {
+			background-color: var(--wpds-color-background-interactive-neutral-weak-active);
+		}
+	}
+}
