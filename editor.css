@@ -167,6 +167,11 @@
 			color: var(--wpds-color-foreground-interactive-brand-strong);
 		}
 
+		.block-editor-list-view-leaf.is-selected:not(.is-synced) .components-button.has-icon:is(:hover, .is-pressed) {
+			background-color: var(--wpds-color-background-interactive-brand-strong-active);
+			color: var(--wpds-color-foreground-interactive-brand-strong-active);
+		}
+
 		.block-editor-block-types-list__item:hover,
 		.document-outline__button:hover {
 			background-color: var(--wpds-color-background-interactive-neutral-weak-active);

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WPDS Dark Mode Lab
  * Description: Match the WordPress admin and editor interface to your system's color scheme.
- * Version: 0.2.0
+ * Version: 0.2.1
  * Update URI: false
  * Requires at least: 7.2
  * Requires PHP: 7.4

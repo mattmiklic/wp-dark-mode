@@ -80,6 +80,16 @@
 			background-color: var(--wpds-color-background-interactive-brand-weak-active);
 		}
 
+		/* Keep the inset and outer focus rings drawn by media-views.css. */
+		.media-frame .attachment:focus,
+		.media-router .media-menu-item:focus {
+			--wp-admin-theme-color: var(--wpds-color-stroke-focus);
+		}
+
+		.media-router .media-menu-item.active:focus {
+			color: var(--wpds-color-foreground-content-neutral);
+		}
+
 		/* Keep captions legible on light and dark thumbnails. */
 		.media-frame .attachment .filename,
 		.media-frame .attachment:not(:has(.filename))::after {

@@ -103,6 +103,11 @@
 			}
 		}
 
+		/* Core draws legacy button focus rings with the raw primary color. */
+		.wp-core-ui :is(.button, .button-primary, .button-link):focus {
+			--wp-admin-theme-color: var(--wpds-color-stroke-focus);
+		}
+
 		/* Core's disabled button colors are marked important in buttons.css. */
 		.wp-core-ui .button:is(.disabled, :disabled, [aria-disabled="true"]) {
 			background-color: transparent !important;

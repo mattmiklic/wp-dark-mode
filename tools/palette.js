@@ -3,7 +3,7 @@
  * Use the installed provider so all its color aliases come from the same build.
  */
 ( async () => {
-	const color = { background: '#1e1e1e', primary: '#829cff' };
+	const color = { background: '#1e1e1e', primary: '#3858e9' };
 	const { createElement, createRoot } = wp.element;
 	const container = document.createElement( 'div' );
 	const root = createRoot( container );

@@ -35,18 +35,22 @@ The filter also receives the admin hook suffix as a third argument. Return `fals
 
 ## How it works
 
-WordPress supplies the `wp-theme` stylesheet. The editor already runs a root `ThemeProvider`, so the plugin uses a palette generated ahead of time with the public `wp.theme.ThemeProvider`. Both React and PHP screens can then use the same semantic colors. The plugin loads four admin stylesheets and runs no JavaScript.
+The plugin uses color tokens from the [WordPress Design System](https://wordpress.org/design/) (WPDS). Each token describes what a color is for. For example, the Posts table and the editor sidebar both use `--wpds-color-background-surface-neutral` for their background.
+
+The palette starts with the same two colors as [Storybook’s dark theme](https://github.com/WordPress/gutenberg/blob/trunk/storybook/addons/design-system-theme/constants.ts#L1-L9). The background is `#1e1e1e` and the primary color is `#3858e9`. `ThemeProvider` adjusts individual shades to meet different contrast requirements. That’s why a solid button has a deeper blue fill while an outline button uses a lighter blue for its text and border.
+
+WordPress supplies the `wp-theme` stylesheet, and the editor already runs a root `ThemeProvider`. The plugin generates the palette ahead of time with `wp.theme.ThemeProvider` so React and PHP screens can share the same colors. At runtime, the plugin loads four admin stylesheets and runs no JavaScript.
 
 - `palette.css` contains the provider's WPDS colors and compatibility variables. The generated properties use `!important` to take precedence over inline values on the document and nested providers only in dark mode.
 - `admin.css` maps older WordPress screens, tables, forms, notices, and controls to semantic tokens.
 - `editor.css` covers fixed colors in editor panels, toolbars, dialogs, and the command palette.
 - `media.css` covers the Media Library and the shared media picker.
 
-The public site and content iframe keep their own theme. Other plugins, alternate admin color schemes, and new editor UI may need additional rules. The dark palette currently uses one blue accent across schemes. The generated provider wrapper selectors and legacy color variables may need updating as Gutenberg evolves.
+The public site and content iframe keep their own theme. Other plugins, alternate admin color schemes, and new editor UI may need additional rules. The dark palette uses the same primary seed across admin color schemes. The generated provider wrapper selectors and legacy color variables may need updating as Gutenberg evolves.
 
 ## Regenerate the palette
 
-The checked-in palette was generated with WordPress 7.2 and Gutenberg 24.6.0. Its background seed is `#1e1e1e` and its primary seed is `#829cff`.
+The checked-in palette was generated with WordPress 7.2 and Gutenberg 24.6.0.
 
 1. Edit the two seeds in `tools/palette.js` if needed.
 2. Run that script in a local block editor's browser console. It renders a detached provider, checks the color warnings, prints the CSS, and unmounts.
